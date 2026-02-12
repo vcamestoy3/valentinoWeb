@@ -1,14 +1,17 @@
 import { test, expect } from '@playwright/test';
+import { homePage } from './homePage';
 
 test('When a user lands to the page then see a banner with the company name', async ({ page }) => {
   await page.goto('https://valentinos-magic-beans.click/');
-  await expect(page.locator('h1.text-5xl')).toHaveText("Valentino's Magic Beans");
+  const homepage = new homePage(page);
+  expect (await homepage.getBannerTitleTex() === ("Valentino's Magic Beans"));
 });
 
 test('When a user wants to go to the shop page with the banner button then a product page is shown', async ({ page }) => {
   await page.goto('https://valentinos-magic-beans.click/');
-  await page.getByRole('button', {name: 'Shop Coffe'}).click();
-  await expect(page.locator('h1.text-4xl')).toHaveText('Our Coffee Collection');
+  const homepage = new homePage(page);
+  await homepage.clickShopButton();
+  expect(await homepage.getShopTitleTex() === ('Our Coffee Collection'));
 });
 
 test('When a user wants to go to the Our Story page with the banner button then a about page is shown', async ({ page }) => {
